@@ -22,6 +22,14 @@ export default defineNuxtConfig({
     },
   },
 
+  // Public Supabase values for the legal texts (EB10). Set them as
+  // NUXT_SUPABASE_URL / NUXT_SUPABASE_ANON_KEY (Cloudflare variables). The anon key
+  // is public by design: `legal_documents` only allows `select`.
+  runtimeConfig: {
+    supabaseUrl: '',
+    supabaseAnonKey: '',
+  },
+
   css: ['~/assets/css/main.css'],
 
   compatibilityDate: '2025-07-16',

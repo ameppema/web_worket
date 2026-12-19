@@ -8,23 +8,27 @@ if (!LOCALES.includes(route.params.locale as Locale)) {
     })
 }
 
-const { data: page } = await useAsyncData(
-    `${route.params.locale}-${route.params.slug}`,
-    () => queryCollection('content').path(`/${route.params.locale}/${route.params.slug}`).first()
+// Legal pages come from Supabase (`legal_documents`, task EB10) via the cached
+// server route, not from `web/content`.
+const { data: page, error } = await useFetch(
+    `/api/legal/${route.params.locale}/${route.params.slug}`,
+    { key: `legal-${route.params.locale}-${route.params.slug}` },
 )
 
-if (!page.value) {
+if (error.value || !page.value) {
     throw createError({
-        statusCode: 404,
-        statusMessage: 'Page not found',
+        statusCode: error.value?.statusCode ?? 404,
+        statusMessage: error.value?.statusCode === 404 || !error.value ? 'Page not found' : 'Legal source unavailable',
     })
 }
+
+useHead({ title: () => page.value?.title })
 </script>
 
 <template>
     <div v-if="page" class="bg-white grow py-24">
         <UContainer class="prose mx-auto text-xl">
-            <ContentRenderer :value="page" />
+            <MDC :value="page.body_md" />
         </UContainer>
     </div>
 </template>
