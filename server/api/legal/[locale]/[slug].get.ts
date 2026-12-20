@@ -1,7 +1,7 @@
 // Legal documents served from Supabase (task EB10).
 //
 // Reads `legal_documents` through PostgREST with the public anon key (the table
-// only allows `select`) and caches the result for a few minutes, so an edit made
+// only allows `select`) and caches the result for about a minute, so an edit made
 // in Supabase shows up on the web quickly without hitting the database on every
 // request. If a revalidation fails, the last cached copy keeps being served.
 //
@@ -47,7 +47,7 @@ export default defineCachedEventHandler(async (event) => {
     }
     return row
 }, {
-    maxAge: 60 * 5,
+    maxAge: 60,
     staleMaxAge: 60 * 60 * 24,
     swr: true,
     getKey: event => `legal:${getRouterParam(event, 'locale')}:${getRouterParam(event, 'slug')}`,
