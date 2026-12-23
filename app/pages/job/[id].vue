@@ -33,6 +33,11 @@ useSeoMeta({
     ogDescription: () => body.value || t.value.job.cta,
     ogSiteName: 'Worket',
     ogType: 'website',
+    ogImage: () => job.value?.image,
+    ogImageType: 'image/png',
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
+    twitterCard: 'summary_large_image',
     robots: 'noindex, nofollow',
 })
 </script>
