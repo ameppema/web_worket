@@ -1,18 +1,6 @@
 <script setup lang="ts">
-const { data: pages } = useNuxtData('pages')
-const { locale } = useSiteLocale()
+const { navLinks, legalLinks } = useSiteLinks()
 const t = useT()
-
-const localePages = computed(() =>
-    (pages.value ?? []).filter(page => page.path.startsWith(`/${locale.value}/`))
-)
-
-const navLinks = computed(() => [
-    { label: t.value.nav.how, to: '/#how' },
-    { label: t.value.nav.features, to: '/#features' },
-    { label: t.value.nav.pricing, to: '/#pricing' },
-    { label: t.value.nav.faq, to: '/#faq' },
-])
 </script>
 
 <template>
@@ -38,12 +26,12 @@ const navLinks = computed(() => [
                             </li>
                         </ul>
                     </div>
-                    <div v-if="localePages.length">
+                    <div>
                         <h3 class="font-display font-semibold text-white">Legal</h3>
                         <ul class="mt-4 space-y-2.5">
-                            <li v-for="page in localePages" :key="page.id">
-                                <NuxtLink :to="page.path" class="text-white/60 hover:text-white transition-colors">
-                                    {{ page.title }}
+                            <li v-for="link in legalLinks" :key="link.to">
+                                <NuxtLink :to="link.to" class="text-white/60 hover:text-white transition-colors">
+                                    {{ link.label }}
                                 </NuxtLink>
                             </li>
                         </ul>

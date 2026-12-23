@@ -1,10 +1,10 @@
 import type { Locale } from './useSiteLocale'
 
 /**
- * Lightweight i18n for the marketing landing.
+ * UI copy in both languages; routing and locale come from @nuxtjs/i18n.
  *
- * The legal pages already render localized Markdown via @nuxt/content, so this
- * dictionary only covers the landing copy. Strings are taken straight from the
+ * The legal texts come localized from Supabase, so this dictionary only covers
+ * the landing and the shared chrome. Strings are taken straight from the
  * Worket iOS app (Localizable.xcstrings) and its PRD so the web mirrors the
  * product wording. Read the active locale with `const t = useT()`.
  */
@@ -84,6 +84,10 @@ export interface LandingMessages {
   footer: {
     tagline: string
     rights: string
+    privacy: string
+    terms: string
+    company: string
+    deleteAccount: string
   }
 }
 
@@ -220,6 +224,10 @@ const messages: Record<Locale, LandingMessages> = {
     footer: {
       tagline: 'Microtrabajos de confianza, cerca de ti.',
       rights: 'Todos los derechos reservados.',
+      privacy: 'Política de Privacidad',
+      terms: 'Términos y Condiciones',
+      company: 'Datos de la Empresa',
+      deleteAccount: 'Eliminar tu cuenta',
     },
   },
   en: {
@@ -354,6 +362,10 @@ const messages: Record<Locale, LandingMessages> = {
     footer: {
       tagline: 'Trusted local gigs, near you.',
       rights: 'All rights reserved.',
+      privacy: 'Privacy Policy',
+      terms: 'Terms and Conditions',
+      company: 'Company Details',
+      deleteAccount: 'Delete your account',
     },
   },
 }

@@ -1,24 +1,15 @@
 <script setup lang="ts">
-const { data: pages } = useNuxtData('pages')
-const { locale, setLocale, locales } = useSiteLocale()
+const { locale, locales } = useSiteLocale()
+const { navLinks, legalLinks } = useSiteLinks()
+const localePath = useLocalePath()
+const switchLocalePath = useSwitchLocalePath()
 const t = useT()
-
-const localePages = computed(() =>
-    (pages.value ?? []).filter(page => page.path.startsWith(`/${locale.value}/`))
-)
-
-const navLinks = computed(() => [
-    { label: t.value.nav.how, to: '/#how' },
-    { label: t.value.nav.features, to: '/#features' },
-    { label: t.value.nav.pricing, to: '/#pricing' },
-    { label: t.value.nav.faq, to: '/#faq' },
-])
 </script>
 
 <template>
     <header class="bg-worket-cream/80 backdrop-blur py-4 md:py-5 sticky top-0 z-50 border-b border-worket-black/5">
         <UContainer class="flex justify-between items-center gap-4 px-6">
-            <NuxtLink to="/" class="shrink-0">
+            <NuxtLink :to="localePath('/')" class="shrink-0">
                 <WorketLogo class="h-8 md:h-9 text-worket-black" />
             </NuxtLink>
 
@@ -37,14 +28,13 @@ const navLinks = computed(() => [
             <div class="flex items-center gap-2">
                 <div class="flex items-center text-sm font-semibold md:mr-3">
                     <template v-for="(code, i) in locales" :key="code">
-                        <button
-                            type="button"
-                            class="cursor-pointer transition-colors"
+                        <NuxtLink
+                            :to="switchLocalePath(code)"
+                            class="transition-colors"
                             :class="code === locale ? 'text-worket-red' : 'text-worket-black/40 hover:text-worket-black'"
-                            @click="setLocale(code)"
                         >
                             {{ LOCALE_LABELS[code] }}
-                        </button>
+                        </NuxtLink>
                         <span v-if="i < locales.length - 1" class="mx-1.5 text-worket-black/20">/</span>
                     </template>
                 </div>
@@ -73,12 +63,12 @@ const navLinks = computed(() => [
                             </NuxtLink>
                             <div class="my-2 border-t border-worket-black/10" />
                             <NuxtLink
-                                v-for="page in localePages"
-                                :key="page.id"
-                                :to="page.path"
+                                v-for="link in legalLinks"
+                                :key="link.to"
+                                :to="link.to"
                                 class="p-3 rounded-full text-worket-black/70"
                             >
-                                {{ page.title }}
+                                {{ link.label }}
                             </NuxtLink>
                         </div>
                     </template>

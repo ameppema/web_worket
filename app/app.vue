@@ -1,11 +1,15 @@
 <script setup lang="ts">
-useHead({
+// `<html lang>`, canonical and hreflang tags for the current locale.
+const localeHead = useLocaleHead()
+
+useHead(() => ({
   title: 'Worket',
-})
+  htmlAttrs: localeHead.value.htmlAttrs,
+  link: localeHead.value.link,
+  meta: localeHead.value.meta,
+}))
 
 const { dimensions } = useDimensions()
-
-await useAsyncData('pages', () => queryCollection('content').all())
 
 onMounted(() => {
   if (import.meta.client) {

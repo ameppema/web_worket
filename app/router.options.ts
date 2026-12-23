@@ -34,8 +34,17 @@ function smoothScrollTo(targetTop: number) {
   requestAnimationFrame(step)
 }
 
+// Route names carry the locale as a suffix (`index___es`).
+const baseName = (name: unknown) => String(name).split('___')[0]
+
 export default <RouterConfig>{
-  scrollBehavior(to, _from, savedPosition) {
+  scrollBehavior(to, from, savedPosition) {
+    // Switching language keeps you where you were on the page.
+    const onlyLocaleChanged = to.name !== from.name
+      && baseName(to.name) === baseName(from.name)
+      && to.params.slug === from.params.slug
+    if (onlyLocaleChanged && !savedPosition) return false
+
     if (to.hash) {
       const el = document.querySelector(to.hash) as HTMLElement | null
       if (el) {

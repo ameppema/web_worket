@@ -1,18 +1,12 @@
 <script setup lang="ts">
 const route = useRoute()
-
-if (!LOCALES.includes(route.params.locale as Locale)) {
-    throw createError({
-        statusCode: 404,
-        statusMessage: 'Page not found',
-    })
-}
+const { locale } = useSiteLocale()
 
 // Legal pages come from Supabase (`legal_documents`, task EB10) via the cached
 // server route, not from `web/content`.
 const { data: page, error } = await useFetch(
-    `/api/legal/${route.params.locale}/${route.params.slug}`,
-    { key: `legal-${route.params.locale}-${route.params.slug}` },
+    `/api/legal/${locale.value}/${route.params.slug}`,
+    { key: `legal-${locale.value}-${route.params.slug}` },
 )
 
 if (error.value || !page.value) {

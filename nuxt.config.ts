@@ -2,7 +2,27 @@
 export default defineNuxtConfig({
   devtools: { enabled: true },
 
-  modules: ['@nuxt/ui', '@nuxt/eslint', '@nuxt/content'],
+  modules: ['@nuxt/ui', '@nuxt/eslint', '@nuxt/content', '@nuxtjs/i18n'],
+
+  // Every page lives under /es or /en so it can be shared in a given language.
+  // Only the root redirects (saved choice, then browser language, then Spanish).
+  // UI copy stays in `useTranslations`; the module handles routing and SEO tags.
+  i18n: {
+    baseUrl: 'https://worketapp.com',
+    strategy: 'prefix',
+    defaultLocale: 'es',
+    locales: [
+      { code: 'es', language: 'es-ES' },
+      { code: 'en', language: 'en-GB' },
+    ],
+    detectBrowserLanguage: {
+      useCookie: true,
+      // Not `locale`: the old code set that cookie on every visit, chosen or not.
+      cookieKey: 'worket_lang',
+      redirectOn: 'root',
+      fallbackLocale: 'es',
+    },
+  },
 
   ui: {
     colorMode: false,
