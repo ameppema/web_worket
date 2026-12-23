@@ -9,6 +9,16 @@ import type { Locale } from './useSiteLocale'
  * product wording. Read the active locale with `const t = useT()`.
  */
 export interface LandingMessages {
+  job: {
+    eyebrow: string
+    until: string
+    cta: string
+    note: string
+    goneTitle: string
+    goneText: string
+    errorTitle: string
+    errorText: string
+  }
   nav: {
     how: string
     features: string
@@ -95,6 +105,16 @@ export interface LandingMessages {
 
 const messages: Record<Locale, LandingMessages> = {
   es: {
+    job: {
+      eyebrow: 'Oferta en Worket',
+      until: 'Disponible hasta el',
+      cta: 'Descargar Worket',
+      note: 'Descarga la app para responder a esta oferta.',
+      goneTitle: 'Esta oferta ya no está disponible',
+      goneText: 'Puede que ya se haya asignado o que haya caducado. En Worket hay más ofertas cerca de ti.',
+      errorTitle: 'No se ha podido cargar la oferta',
+      errorText: 'Inténtalo de nuevo en unos minutos.',
+    },
     nav: {
       how: 'Cómo funciona',
       features: 'Funciones',
@@ -235,6 +255,16 @@ const messages: Record<Locale, LandingMessages> = {
     },
   },
   en: {
+    job: {
+      eyebrow: 'Offer on Worket',
+      until: 'Available until',
+      cta: 'Download Worket',
+      note: 'Get the app to respond to this offer.',
+      goneTitle: 'This offer is no longer available',
+      goneText: 'It may have been assigned or it may have expired. There are more offers near you on Worket.',
+      errorTitle: 'The offer could not be loaded',
+      errorText: 'Please try again in a few minutes.',
+    },
     nav: {
       how: 'How it works',
       features: 'Features',

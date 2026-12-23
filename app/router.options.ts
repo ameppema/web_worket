@@ -43,6 +43,7 @@ export default <RouterConfig>{
     const onlyLocaleChanged = to.name !== from.name
       && baseName(to.name) === baseName(from.name)
       && to.params.slug === from.params.slug
+      && to.params.id === from.params.id
     if (onlyLocaleChanged && !savedPosition) return false
 
     if (to.hash) {
