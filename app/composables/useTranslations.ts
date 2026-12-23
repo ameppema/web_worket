@@ -22,6 +22,7 @@ export interface LandingMessages {
     highlight: string
     subtitle: string
     ctaPrimary: string
+    ctaGoogle: string
     ctaSecondary: string
     note: string
   }
@@ -80,6 +81,7 @@ export interface LandingMessages {
     title: string
     subtitle: string
     button: string
+    buttonGoogle: string
   }
   footer: {
     tagline: string
@@ -106,6 +108,7 @@ const messages: Record<Locale, LandingMessages> = {
       highlight: 'publica el tuyo',
       subtitle: 'Tú decides cuándo y con quién. Conecta con gente de confianza de tu zona, acordáis los detalles y construyes tu reputación. Sin comisiones.',
       ctaPrimary: 'Descargar en App Store',
+      ctaGoogle: 'Descargar en Google Play',
       ctaSecondary: 'Ver cómo funciona',
       note: 'Disponible para iPhone y Android · Gratis para empezar',
     },
@@ -220,6 +223,7 @@ const messages: Record<Locale, LandingMessages> = {
       title: 'Tu próxima ayuda está a la vuelta de la esquina',
       subtitle: 'Descarga Worket y empieza a publicar o encontrar trabajos cerca de ti hoy mismo.',
       button: 'Descargar en App Store',
+      buttonGoogle: 'Descargar en Google Play',
     },
     footer: {
       tagline: 'Microtrabajos de confianza, cerca de ti.',
@@ -244,6 +248,7 @@ const messages: Record<Locale, LandingMessages> = {
       highlight: 'post your own',
       subtitle: 'You decide when and with whom. Connect with trusted people in your area, agree the details and build your reputation. No commissions.',
       ctaPrimary: 'Download on the App Store',
+      ctaGoogle: 'Get it on Google Play',
       ctaSecondary: 'See how it works',
       note: 'Available for iPhone and Android · Free to start',
     },
@@ -358,6 +363,7 @@ const messages: Record<Locale, LandingMessages> = {
       title: 'Your next bit of help is just around the corner',
       subtitle: 'Download Worket and start posting or finding jobs near you today.',
       button: 'Download on the App Store',
+      buttonGoogle: 'Get it on Google Play',
     },
     footer: {
       tagline: 'Trusted local gigs, near you.',

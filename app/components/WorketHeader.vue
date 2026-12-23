@@ -40,7 +40,7 @@ const t = useT()
                 </div>
 
                 <span class="hidden md:inline-flex">
-                    <AppStoreButton :label="t.nav.download" size="md" />
+                    <AppStoreButton store="any" :label="t.nav.download" size="md" />
                 </span>
 
                 <WorketModal>

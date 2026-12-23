@@ -25,16 +25,17 @@ const t = useT()
             {{ t.hero.subtitle }}
           </p>
 
-          <div class="mt-8 flex flex-col items-center gap-4 sm:flex-row lg:items-start lg:justify-start sm:justify-center">
-            <AppStoreButton :label="t.hero.ctaPrimary" />
-            <a
-              href="#how"
-              class="inline-flex items-center gap-2 rounded-full px-6 py-4 text-lg font-medium text-worket-black transition-colors hover:text-worket-red"
-            >
-              {{ t.hero.ctaSecondary }}
-              <UIcon name="lucide:arrow-down" class="size-5" />
-            </a>
+          <div class="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
+            <AppStoreButton :label="t.hero.ctaPrimary" class="w-80 justify-center whitespace-nowrap" />
+            <AppStoreButton store="google" :label="t.hero.ctaGoogle" class="w-80 justify-center whitespace-nowrap" />
           </div>
+          <a
+            href="#how"
+            class="mt-3 inline-flex items-center gap-2 rounded-full py-3 text-lg font-medium text-worket-black transition-colors hover:text-worket-red"
+          >
+            {{ t.hero.ctaSecondary }}
+            <UIcon name="lucide:arrow-down" class="size-5" />
+          </a>
 
           <p class="mt-5 text-sm text-worket-black/50">{{ t.hero.note }}</p>
         </div>

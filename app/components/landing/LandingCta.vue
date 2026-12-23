@@ -3,7 +3,7 @@ const t = useT()
 </script>
 
 <template>
-  <section class="py-16 md:py-24">
+  <section id="download" class="py-16 md:py-24">
     <UContainer>
       <div class="relative overflow-hidden rounded-[2.5rem] bg-worket-red px-8 py-16 text-center text-white md:px-16 md:py-20">
         <div class="pointer-events-none absolute -top-24 -left-24 size-72 rounded-full bg-white/10 blur-2xl" />
@@ -15,8 +15,9 @@ const t = useT()
             {{ t.cta.title }}
           </h2>
           <p class="mx-auto mt-4 max-w-xl text-lg text-white/90">{{ t.cta.subtitle }}</p>
-          <div class="mt-8 flex justify-center">
+          <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <AppStoreButton :label="t.cta.button" tone="light" />
+            <AppStoreButton store="google" :label="t.cta.buttonGoogle" tone="light" />
           </div>
         </div>
       </div>

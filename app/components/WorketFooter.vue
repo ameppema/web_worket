@@ -11,7 +11,10 @@ const t = useT()
                 <div class="max-w-xs">
                     <WorketLogo class="h-9 text-white" solid />
                     <p class="mt-4 text-white/60">{{ t.footer.tagline }}</p>
-                    <AppStoreButton :label="t.nav.download" size="md" tone="light" class="mt-6" />
+                    <div class="mt-6 flex flex-wrap gap-3">
+                        <AppStoreButton label="App Store" size="md" tone="light" />
+                        <AppStoreButton store="google" label="Google Play" size="md" tone="light" />
+                    </div>
                 </div>
 
                 <!-- link columns -->
