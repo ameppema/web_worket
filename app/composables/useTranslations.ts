@@ -107,7 +107,7 @@ const messages: Record<Locale, LandingMessages> = {
       subtitle: 'Tú decides cuándo y con quién. Conecta con gente de confianza de tu zona, acordáis los detalles y construyes tu reputación. Sin comisiones.',
       ctaPrimary: 'Descargar en App Store',
       ctaSecondary: 'Ver cómo funciona',
-      note: 'Disponible para iPhone · Gratis para empezar',
+      note: 'Disponible para iPhone y Android · Gratis para empezar',
     },
     how: {
       title: 'Así de fácil',
@@ -213,7 +213,7 @@ const messages: Record<Locale, LandingMessages> = {
         { q: '¿Cómo sé que puedo confiar en la otra persona?', a: 'Cada perfil muestra biografía, fotos y valoraciones de otros usuarios. Puedes chatear y revisar su reputación antes de cerrar nada.' },
         { q: '¿Cuánto dura una oferta publicada?', a: 'Una oferta permanece activa 7 días. Cuando caduca puedes volver a publicarla, al instante si tienes Premium.' },
         { q: '¿Es gratis?', a: 'Sí, puedes empezar con el plan Básico gratuito. Los planes Plus y Premium añaden más etiquetas, mayor radio y más visibilidad.' },
-        { q: '¿Está disponible en Android?', a: 'De momento Worket está disponible para iPhone. La versión para Android llegará más adelante.' },
+        { q: '¿Está disponible en Android?', a: 'Sí. Worket está disponible para iPhone en el App Store y para Android en Google Play.' },
       ],
     },
     cta: {
@@ -245,7 +245,7 @@ const messages: Record<Locale, LandingMessages> = {
       subtitle: 'You decide when and with whom. Connect with trusted people in your area, agree the details and build your reputation. No commissions.',
       ctaPrimary: 'Download on the App Store',
       ctaSecondary: 'See how it works',
-      note: 'Available for iPhone · Free to start',
+      note: 'Available for iPhone and Android · Free to start',
     },
     how: {
       title: 'It’s this simple',
@@ -351,7 +351,7 @@ const messages: Record<Locale, LandingMessages> = {
         { q: 'How do I know I can trust the other person?', a: 'Every profile shows a bio, photos and ratings from other users. You can chat and check their reputation before committing.' },
         { q: 'How long does a posted job last?', a: 'A job stays active for 7 days. When it expires you can repost it — instantly if you have Premium.' },
         { q: 'Is it free?', a: 'Yes, you can start with the free Basic plan. Plus and Premium add more tags, a wider radius and more visibility.' },
-        { q: 'Is it available on Android?', a: 'For now Worket is available for iPhone. The Android version will come later.' },
+        { q: 'Is it available on Android?', a: 'Yes. Worket is available for iPhone on the App Store and for Android on Google Play.' },
       ],
     },
     cta: {
