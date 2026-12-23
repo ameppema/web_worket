@@ -16,8 +16,8 @@ const t = useT()
           </h2>
           <p class="mx-auto mt-4 max-w-xl text-lg text-white/90">{{ t.cta.subtitle }}</p>
           <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <AppStoreButton :label="t.cta.button" tone="light" />
-            <AppStoreButton store="google" :label="t.cta.buttonGoogle" tone="light" />
+            <AppStoreButton :label="t.cta.button" tone="light" class="w-80 justify-center whitespace-nowrap" />
+            <AppStoreButton store="google" :label="t.cta.buttonGoogle" tone="light" class="w-80 justify-center whitespace-nowrap" />
           </div>
         </div>
       </div>

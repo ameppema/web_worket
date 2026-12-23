@@ -12,8 +12,8 @@ const t = useT()
                     <WorketLogo class="h-9 text-white" solid />
                     <p class="mt-4 text-white/60">{{ t.footer.tagline }}</p>
                     <div class="mt-6 flex flex-wrap gap-3">
-                        <AppStoreButton label="App Store" size="md" tone="light" />
-                        <AppStoreButton store="google" label="Google Play" size="md" tone="light" />
+                        <AppStoreButton label="App Store" size="md" tone="light" class="w-48 justify-center" />
+                        <AppStoreButton store="google" label="Google Play" size="md" tone="light" class="w-48 justify-center" />
                     </div>
                 </div>
 
