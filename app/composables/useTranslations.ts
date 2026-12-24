@@ -408,5 +408,15 @@ const messages: Record<Locale, LandingMessages> = {
 
 export const useT = () => {
   const { locale } = useSiteLocale()
-  return computed<LandingMessages>(() => messages[locale.value])
+  const published = usePublishedContent()
+  const preview = usePreviewContent()
+
+  // Textos incluidos, encima lo publicado en el CMS y, en la vista previa, el borrador.
+  return computed<LandingMessages>(() => {
+    let result = messages[locale.value]
+    for (const source of [published.value, preview.value]) {
+      if (source?.locale === locale.value) result = mergeContent(result, source.content)
+    }
+    return result
+  })
 }

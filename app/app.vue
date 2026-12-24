@@ -9,6 +9,16 @@ useHead(() => ({
   meta: localeHead.value.meta,
 }))
 
+// Textos publicados desde el CMS. Se cargan en el servidor para que no parpadeen; si
+// fallan, `useT()` usa los incluidos.
+const { locale } = useSiteLocale()
+const published = usePublishedContent()
+const { data: siteContent } = await useFetch<SiteContent>(() => `/api/content/${locale.value}`, {
+  key: 'site-content',
+  timeout: 3000,
+})
+watch(siteContent, value => published.value = value ?? null, { immediate: true })
+
 const { dimensions } = useDimensions()
 
 onMounted(() => {

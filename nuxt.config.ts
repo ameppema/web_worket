@@ -48,6 +48,8 @@ export default defineNuxtConfig({
   runtimeConfig: {
     supabaseUrl: '',
     supabaseAnonKey: '',
+    // NUXT_PUBLIC_CMS_ORIGIN: único origen que puede mandar borradores a la vista previa.
+    public: { cmsOrigin: 'https://cms.worketapp.com' },
   },
 
   css: ['~/assets/css/main.css'],
