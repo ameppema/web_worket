@@ -12,7 +12,7 @@ interface JobPreview {
     details: string | null
     city: string | null
     expires_at: string | null
-    /** Link-preview picture, drawn by the `og-job` Edge Function. */
+    /** Link-preview picture, served by `/og/job` (EW3). */
     image?: string
 }
 
@@ -39,5 +39,10 @@ export default defineEventHandler(async (event) => {
         throw createError({ statusCode: 502, statusMessage: 'Offer source unavailable' })
     })
 
-    return { ...(rows[0] ?? UNAVAILABLE), image: `${supabaseUrl}/functions/v1/og-job?id=${ref}` }
+    const job = rows[0] ?? UNAVAILABLE
+    // Start drawing now, so the picture is ready when the chat app asks for it.
+    if (job.status === 'available') {
+        event.waitUntil(offerImage(event, ref).catch(() => {}))
+    }
+    return { ...job, image: offerImageUrl(ref) }
 })
